@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold: #d6b56d;
+  --light-gold: #f5dfaa;
+  --black: #090909;
+  --white: #f8f2e7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+#countdownBar {
+  position: fixed;
+  z-index: 100;
+  top: 0; left: 0; right: 0;
+  text-align: center;
+  padding: 12px;
+  background: rgba(8,8,8,.94);
+  border-bottom: 1px solid rgba(214,181,109,.3);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+#countdown { margin-left: 8px; font-weight: 600; }
+section {
+  min-height: 100vh;
+  padding: 100px 22px 60px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+section.active { display: flex; animation: appear .8s ease; }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+h1,h2,h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--light-gold);
+  font-weight: 500;
+}
+h1 { font-size: clamp(48px, 10vw, 90px); margin: 10px; }
+h2 { font-size: clamp(36px, 7vw, 58px); margin: 10px; }
+p { line-height: 1.9; max-width: 650px; color: #d8d0c3; }
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.gold { color: var(--gold); }
+.btn {
+  border: 1px solid var(--gold);
+  color: var(--black);
+  background: var(--gold);
+  padding: 14px 27px;
+  margin: 10px;
+  border-radius: 3px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+.btn:hover { background: transparent; color: var(--gold); }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.btn.secondary {
+  color: var(--gold);
+  background: transparent;
+}
+.decor {
+  color: var(--gold);
+  font-size: 45px;
+  margin: 15px;
+}
+.small { font-size: 12px; color: #a99c88; }
+#musicBtn {
+  position: fixed;
+  z-index: 110;
+  right: 16px;
+  top: 58px;
+  background: #17130d;
+  color: var(--gold);
+  border: 1px solid #6d5831;
+  padding: 10px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+}
+#previewTag {
+  position: fixed;
+  z-index: 110;
+  left: 12px;
+  top: 60px;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.card {
+  border: 1px solid rgba(214,181,109,.4);
+  padding: 30px;
+  background: rgba(255,255,255,.025);
+  max-width: 650px;
+  width: 100%;
+  box-shadow: 0 10px 50px rgba(0,0,0,.3);
+}
+.gift {
+  font-size: 110px;
+  cursor: pointer;
+  transition: .4s;
+  filter: drop-shadow(0 0 20px rgba(214,181,109,.2));
+}
+.gift:hover { transform: scale(1.12) rotate(-5deg); }
+#facePhoto {
+  display: none;
+  width: min(260px, 80%);
+  height: 300px;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  margin: 20px auto;
+}
+.cake { font-size: 100px; }
+.candles {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 15px;
+}
+.candle {
+  width: 12px;
+  height: 48px;
+  background: linear-gradient(90deg,#a77b37,#f4d48b,#a77b37);
+  position: relative;
+  border-radius: 3px;
+}
+.flame {
+  position: absolute;
+  width: 13px;
+  height: 20px;
+  background: radial-gradient(ellipse at 50% 70%, #fff5b4 0%, #ffc34c 40%, #f07824 75%);
+  border-radius: 50% 50% 45% 45%;
+  top: -22px;
+  left: 0;
+  animation: flicker .6s infinite alternate;
+  transform-origin: bottom;
+}
+.flame.out { display: none; }
+@keyframes flicker {
+  from { transform: rotate(-5deg) scale(.9); }
+  to { transform: rotate(5deg) scale(1.1); }
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+  width: min(700px,100%);
+  margin: 25px auto;
+}
+.gallery img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border: 1px solid rgba(214,181,109,.5);
+  background: #1b1812;
+}
+.letter {
+  text-align: left;
+  white-space: pre-line;
+  line-height: 2;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+}
+.float {
+  position: fixed;
+  bottom: -60px;
+  z-index: 0;
+  pointer-events: none;
+  animation: floatUp 12s linear forwards;
+  opacity: .65;
+}
+@keyframes floatUp {
+  to { transform: translateY(-115vh) rotate(20deg); opacity: 0; }
+}
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 150;
+}
+footer { color: #766c5c; font-size: 10px; margin-top: 30px; }
+@media(max-width:500px) {
+  .gallery img { height: 145px; }
+  .card { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+<div id="countdownBar">
+  ✦ MENUJU HARI SPESIAL ✦
+  <span id="countdown">Menghitung...</span>
+</div>
+<div id="previewTag"></div>
+<button id="musicBtn" onclick="toggleMusic()">♫ Musik: OFF</button>
+<audio id="music" loop>
+  <source src="Hbd.mpeg" type="audio/mpeg">
+</audio>
+<canvas id="confetti"></canvas>
+
+<!-- 1. PEMBUKAAN -->
+<section id="page1" class="active">
+  <div class="eyebrow">A little surprise for you</div>
+  <div class="decor">✦ ✧ ✦</div>
+  <h1>Happy Birthday</h1>
+  <h2 id="friendName">My Dear Friend</h2>
+  <p>
+    Ada sesuatu yang sudah aku siapkan untukmu.
+    Sebuah perjalanan kecil berisi kenangan,
+    doa, dan banyak hal yang ingin aku sampaikan.
+  </p>
+  <button class="btn" id="startBtn" onclick="goTo(2)" disabled>
+    Mulai Perjalanan
+  </button>
+  <p class="small" id="lockedText">Tombol akan terbuka saat hari spesial tiba ♡</p>
+  <footer>Made with Selpiii ✦</footer>
+</section>
+
+<!-- 2. KADO -->
+<section id="page2">
+  <div class="eyebrow">Chapter 01 · A Little Gift</div>
+  <h2>Sebuah Hadiah Untukmu</h2>
+  <p>Klik kotak hadiah di bawah ini. Ada kejutan kecil menunggumu.</p>
+  <div class="gift" onclick="openGift()">🎁</div>
+  <img id="facePhoto" src="KUCING.JPG.jpeg" alt="Foto spesial">
+  <p id="giftText" class="gold">Sentuh kadonya untuk membuka ✨</p>
+  <button class="btn" onclick="goTo(3)">Lanjutkan</button>
+</section>
+
+<!-- 3. KUE -->
+<section id="page3">
+  <div class="eyebrow">Chapter 02 · Make A Wish</div>
+  <h2>Make A Wish</h2>
+  <p>Pejamkan mata sebentar. Pikirkan satu harapan terbaikmu.</p>
+  <div class="cake">🎂</div>
+  <div class="candles">
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+  </div>
+  <button class="btn" onclick="blowCandles()">Tiup Lilinnya ✨</button>
+  <p id="wishText" class="gold"></p>
+  <button class="btn secondary" onclick="goTo(4)">Lihat Kenangan</button>
+</section>
+
+<!-- 4. GALERI -->
+<section id="page4">
+  <div class="eyebrow">Chapter 03 · Our Memories</div>
+  <h2>Little Moments</h2>
+  <p>Beberapa potongan kenangan? yang selalu aku simpan.</p>
+  <div class="gallery">
+    <img src="kenangan_1.jpeg" alt="Kenangan 1">
+    <img src="kenangan_2.jpeg" alt="Kenangan 2">
+    <img src="kenangan_3.jpeg" alt="Kenangan 3">
+    <img src="kenangan_4.jpeg" alt="Kenangan 4">
+    <img src="kenangan_5.jpeg" alt="Kenangan 5">
+    <img src="kenangan_6.jpeg" alt="Kenangan 6">
+    <img src="kenangan_7.jpeg" alt="Kenangan 7">
+    <img src="kenangan_8.jpeg" alt="Kenangan 8">
+    <img src="kenangan_9.jpeg" alt="Kenangan 9">
+    <img src="kenangan_10.jpeg" alt="Kenangan 10">
+  </div>
+  <button class="btn" onclick="goTo(5)">Ada Surat Untukmu</button>
+</section>
+
+<!-- 5. SURAT -->
+<section id="page5">
+  <div class="eyebrow">Chapter 04 · From My Heart</div>
+  <h2>A Letter For You</h2>
+  <div class="card">
+    <div class="letter" id="letterText">
+Untuk seseorang yang plenger,
+
+Selamat ulang tahun! 🤍
+
+Selamat bertambah usia, manusia baik. Semoga lembar lembar waktu berikutnya lebih banyak bahagia yang singgah, lebih sedikit air mata yang jatuh,
+dan lebih banyak doa yang menemukan jalannya menuju nyata.  Terima kasih sudah bertahan sejauh ini...
+
+Aku juga mau minta maaf karena kali ini aku belum bisa memberikan hadiah secara langsung kepadamu. Walaupun sederhana dan hanya lewat layar, aku berharap hadiah kecil ini tetap bisa membuatmu tersenyum.
+
+Jangan lupa bahagia, ya. Kamu pantas mendapatkan banyak hal baik.
+
+With love,
+Your Friend ♡
+    </div>
+  </div>
+  <button class="btn" onclick="goTo(6)">Halaman Terakhir</button>
+</section>
+
+<!-- 6. PENUTUP -->
+<section id="page6">
+  <div class="eyebrow">Chapter 05 · The End</div>
+  <div class="decor">✧ ✦ ✧</div>
+  <h1>Stay Wonderful</h1>
+  <h2>And Keep Shining</h2>
+  <p>
+    Semoga perjalanan hidupmu selalu dipenuhi hal-hal baik.
+    Terus tumbuh, terus bermimpi, dan jangan pernah
+    berhenti menjadi dirimu sendiri.
+  </p>
+  <h2 class="gold">Happy Birthday! ♡</h2>
+  <button class="btn" onclick="celebrate()">Celebrate Again ✨</button>
+  <button class="btn secondary" onclick="goTo(1)">Ulangi Perjalanan</button>
+  <footer>End of this little surprise · Made with love</footer>
+</section>
+
+<script>
+// ============================================
+// PENGATURAN WEBSITE
+// ============================================
+
+// Ganti dengan nama temanmu
+const MUTIARA = "My Dear Friend";
+
+// true = bisa dicoba sekarang
+// false = tombol hanya terbuka saat tanggal ulang tahun
+const PREVIEW_MODE = false;
+
+// Tanggal ulang tahun: 27 November 2026 pukul 00.00 WITA
+const BIRTHDAY = new Date("2026-11-27T00:00:00+08:00").getTime();
+
+document.getElementById("friendName").textContent = MUTIARA;
+if (PREVIEW_MODE) {
+  document.getElementById("previewTag").textContent = "PREVIEW MODE";
+}
+
+// ============================================
+// COUNTDOWN
+// ============================================
+let birthdayEffectsStarted = false;
+function updateCountdown() {
+  const now = Date.now();
+  const distance = BIRTHDAY - now;
+  const button = document.getElementById("startBtn");
+  const lockedText = document.getElementById("lockedText");
+
+  if (distance <= 0) {
+    document.getElementById("countdown").textContent = "HARI SPESIAL TELAH TIBA! ♡";
+    button.disabled = false;
+    lockedText.textContent = "Selamat ulang tahun! Perjalananmu sudah terbuka ✨";
+    if (!birthdayEffectsStarted) {
+      birthdayEffectsStarted = true;
+      setTimeout(launchFireworks, 0);
+    }
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
+
+  document.getElementById("countdown").textContent =
+    `${days} hari ${hours} jam ${minutes} menit ${seconds} detik`;
+
+  button.disabled = true;
+  lockedText.textContent = "Tombol akan terbuka saat hari spesial tiba ♡";
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ============================================
+// NAVIGASI HALAMAN
+// ============================================
+function goTo(number) {
+  document.querySelectorAll("section").forEach(section => {
+    section.classList.remove("active");
+  });
+  document.getElementById("page" + number).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  sound(450, .12);
+  if (number === 6) celebrate();
+}
+
+// ============================================
+// HADIAH
+// ============================================
+let giftOpened = false;
+function openGift() {
+  if (giftOpened) return;
+  giftOpened = true;
+  document.querySelector(".gift").textContent = "🎉";
+  document.getElementById("facePhoto").style.display = "block";
+  document.getElementById("giftText").textContent =
+    "Ada gula ada semut, HBD Mutmut ♡";
+  sound(700, .3);
+  makeConfetti();
+}
+
+// ============================================
+// LILIN
+// ============================================
+let candlesBlown = false;
+function blowCandles() {
+  if (candlesBlown) return;
+  candlesBlown = true;
+  const flames = document.querySelectorAll(".flame");
+  flames.forEach((flame, index) => {
+    setTimeout(() => {
+      flame.classList.add("out");
+      sound(250 + index * 100, .12);
+    }, index * 450);
+  });
+  setTimeout(() => {
+    document.getElementById("wishText").textContent =
+      "Semoga semua harapan baikmu menjadi nyata. Aamiin ♡";
+    makeConfetti();
+  }, 1500);
+}
+
+// ============================================
+// MUSIK
+// ============================================
+const music = document.getElementById("music");
+let musicOn = false;
+
+function setMusicButton() {
+  document.getElementById("musicBtn").textContent =
+    musicOn ? "♫ Musik: ON" : "♫ Musik: OFF";
+}
+
+function toggleMusic() {
+  if (!musicOn) {
+    music.play().then(() => {
+      musicOn = true;
+      setMusicButton();
+    }).catch(() => {
+      musicOn = false;
+      setMusicButton();
+      alert("Browser memblokir autoplay. Tekan tombol Musik untuk memutarnya.");
+    });
+  } else {
+    music.pause();
+    musicOn = false;
+    setMusicButton();
+  }
+}
+
+// Coba putar otomatis saat halaman dibuka. Beberapa browser tetap meminta
+// sentuhan/klik pertama sebelum mengizinkan audio diputar.
+window.addEventListener("load", () => {
+  music.play().then(() => {
+    musicOn = true;
+    setMusicButton();
+  }).catch(() => {
+    musicOn = false;
+    setMusicButton();
+  });
+});
+
+// Hentikan musik saat halaman ditinggalkan/ditutup.
+window.addEventListener("pagehide", () => music.pause());
+window.addEventListener("beforeunload", () => music.pause());
+
+// ============================================
+// EFEK SUARA SEDERHANA
+// ============================================
+function sound(frequency = 500, duration = .15) {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioContext();
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+    oscillator.frequency.value = frequency;
+    oscillator.type = "sine";
+    gain.gain.setValueAtTime(.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + duration);
+    oscillator.start();
+    oscillator.stop(ctx.currentTime + duration);
+  } catch (e) {}
+}
+
+// ============================================
+// CONFETTI
+// ============================================
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function makeConfetti() {
+  for (let i = 0; i < 130; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: -Math.random() * canvas.height,
+      size: Math.random() * 6 + 3,
+      speed: Math.random() * 4 + 2,
+      drift: Math.random() * 2 - 1,
+      color: ["#d6b56d", "#f5dfaa", "#fff4d6"][Math.floor(Math.random() * 3)]
+    });
+  }
+}
+function drawConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+    p.y += p.speed;
+    p.x += p.drift;
+  });
+  particles = particles.filter(p => p.y < canvas.height + 20);
+
+  fireworkParticles.forEach(p => {
+    ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vx *= 0.985;
+    p.vy = p.vy * 0.985 + 0.035;
+    p.life--;
+  });
+  ctx.globalAlpha = 1;
+  fireworkParticles = fireworkParticles.filter(p => p.life > 0);
+
+  requestAnimationFrame(drawConfetti);
+}
+drawConfetti();
+
+function celebrate() {
+  makeConfetti();
+  sound(800, .3);
+  sound(1100, .4);
+}
+
+
+// ============================================
+// KEMBANG API SAAT HARI SPESIAL TIBA
+// ============================================
+let fireworkParticles = [];
+let fireworksAnimationStarted = false;
+
+function launchFireworks() {
+  if (fireworksAnimationStarted) return;
+  fireworksAnimationStarted = true;
+
+  const colors = ["#d6b56d", "#f5dfaa", "#fff4d6", "#ff9f68", "#f78fb3"];
+  const bursts = 7;
+
+  for (let b = 0; b < bursts; b++) {
+    setTimeout(() => {
+      const cx = canvas.width * (0.15 + Math.random() * 0.7);
+      const cy = canvas.height * (0.12 + Math.random() * 0.42);
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      for (let i = 0; i < 55; i++) {
+        const angle = (Math.PI * 2 * i) / 55;
+        const speed = 1.5 + Math.random() * 4.2;
+        fireworkParticles.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 65 + Math.random() * 25,
+          maxLife: 90,
+          color,
+          size: 1.5 + Math.random() * 2.2
+        });
+      }
+      playFireworkSound();
+    }, b * 420);
+  }
+
+  makeConfetti();
+}
+
+function playFireworkSound() {
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    const audioCtx = new AudioContextClass();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    const duration = 0.55;
+    const buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * duration, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+    }
+
+    const source = audioCtx.createBufferSource();
+    const filter = audioCtx.createBiquadFilter();
+    const gain = audioCtx.createGain();
+    source.buffer = buffer;
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(1800, audioCtx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + duration);
+    gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+    source.start();
+    source.stop(audioCtx.currentTime + duration);
+    source.onended = () => audioCtx.close();
+  } catch (e) {}
+}
+
+// ============================================
+// BALON MELAYANG
+// ============================================
+function createBalloon() {
+  const balloon = document.createElement("div");
+  balloon.className = "float";
+  balloon.textContent = ["🎈", "✨", "✦"][Math.floor(Math.random() * 3)];
+  balloon.style.left = Math.random() * 95 + "vw";
+  balloon.style.fontSize = (20 + Math.random() * 25) + "px";
+  document.body.appendChild(balloon);
+  setTimeout(() => balloon.remove(), 13000);
+}
+setInterval(createBalloon, 2500);
+</script>
+</body>
+</html>
